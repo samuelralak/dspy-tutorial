@@ -10,11 +10,13 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_30_113701) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_30_113828) do
   create_table "tickets", force: :cascade do |t|
     t.string "subject"
     t.text "body"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "category"
+    t.boolean "urgent"
   end
 end
