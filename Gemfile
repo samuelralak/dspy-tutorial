@@ -64,3 +64,5 @@ group :test do
   gem "capybara"
   gem "selenium-webdriver"
 end
+
+gem "ruby-on-dspy", github: "samuelralak/ruby-on-dspy", ref: "92f5155"
