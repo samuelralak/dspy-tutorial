@@ -21,6 +21,12 @@ class TicketTest < ActiveSupport::TestCase
     assert_match "needs a reply today", ticket.reasoning
   end
 
+  test "a new ticket records how many model calls it took" do
+    ticket = create_ticket
+
+    assert_equal 2, ticket.model_calls
+  end
+
   private
     def create_ticket
       ticket = DSPyRb.context(lm: scripted_model) do

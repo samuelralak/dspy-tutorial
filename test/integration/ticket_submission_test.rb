@@ -21,6 +21,14 @@ class TicketSubmissionTest < ActionDispatch::IntegrationTest
     assert_select "div", /Why:\s+A double charge takes the customer's money/
   end
 
+  test "a support agent sees a ticket's model calls, tokens and cost" do
+    log_ticket
+
+    assert_select "div", /Model calls:\s+2/
+    assert_select "div", /Tokens:\s+0/
+    assert_select "div", /Cost:\s+unknown/
+  end
+
   private
     def log_ticket
       form = { subject: "Refund for order #1234", body: "I was charged twice for my coffee grinder." }
