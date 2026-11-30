@@ -8,6 +8,13 @@ class TicketSubmissionTest < ActionDispatch::IntegrationTest
     assert_select "mark", "Urgent"
   end
 
+  test "a support agent sees the order numbers and products a ticket mentions" do
+    log_ticket
+
+    assert_select "div", /Order numbers:\s+1234/
+    assert_select "div", /Products:\s+coffee grinder/
+  end
+
   private
     def log_ticket
       lm = DSPyRb::DummyLM[YAML.load_file(file_fixture("ticket_answers.yml"))]
