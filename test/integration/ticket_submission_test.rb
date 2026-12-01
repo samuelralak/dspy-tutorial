@@ -21,12 +21,12 @@ class TicketSubmissionTest < ActionDispatch::IntegrationTest
     assert_select "div", /Why:\s+A double charge takes the customer's money/
   end
 
-  test "a support agent sees a ticket's model calls, tokens and cost" do
-    log_ticket
+  test "a support agent sees what each piece of work cost and the ticket's total" do
+    get ticket_path(tickets(:late_parcel))
 
-    assert_select "div", /Model calls:\s+2/
-    assert_select "div", /Tokens:\s+0/
-    assert_select "div", /Cost:\s+unknown/
+    assert_select "tbody tr", text: /Triage and details.*\$0\.000381/m
+    assert_select "tbody tr", text: /Suggested reply.*\$0\.001200/m
+    assert_select "tfoot tr", text: /Total.*\$0\.001581/m
   end
 
   test "a support agent asks for a suggested reply and sees it with its articles" do
