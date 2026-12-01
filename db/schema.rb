@@ -10,7 +10,23 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_30_174135) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_30_211735) do
+  create_table "articles", force: :cascade do |t|
+    t.string "title"
+    t.text "body"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "suggested_replies", force: :cascade do |t|
+    t.integer "ticket_id", null: false
+    t.text "reply"
+    t.json "article_ids"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["ticket_id"], name: "index_suggested_replies_on_ticket_id"
+  end
+
   create_table "tickets", force: :cascade do |t|
     t.string "subject"
     t.text "body"
@@ -25,4 +41,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_30_174135) do
     t.integer "tokens"
     t.decimal "cost", precision: 10, scale: 6
   end
+
+  add_foreign_key "suggested_replies", "tickets"
 end

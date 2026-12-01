@@ -1,0 +1,14 @@
+# The model's scripted turns for a suggested reply: a search, then the reply.
+- next_thought: Search for the word that matters.
+  tool_calls:
+    tool_calls:
+      - name: search_articles
+        args:
+          word: refund
+- next_thought: The refunds article answers the ticket.
+  tool_calls:
+    tool_calls:
+      - name: submit
+        args:
+          reply: Sorry about the double charge. We refund the extra charge within 5 business days.
+          article_ids: [ 1 ]

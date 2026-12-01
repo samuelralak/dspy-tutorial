@@ -29,6 +29,32 @@ class TicketSubmissionTest < ActionDispatch::IntegrationTest
     assert_select "div", /Cost:\s+unknown/
   end
 
+  test "a support agent asks for a suggested reply and sees it with its articles" do
+    ticket = tickets(:double_charge)
+
+    get ticket_path(ticket)
+    assert_select "form[action=?] button", ticket_suggested_replies_path(ticket), text: "Suggest a reply"
+
+    DSPyRb.context(lm: scripted_model("reply_answers.yml")) do
+      post ticket_suggested_replies_path(ticket)
+    end
+
+    follow_redirect!
+
+    assert_select "p", /refund the extra charge within 5 business days/
+    assert_select "p", /Based on:\s+Refunds for double charges/
+  end
+
+  test "a support agent deletes a ticket with its suggested replies" do
+    assert_difference("SuggestedReply.count", -1) do
+      delete ticket_path(tickets(:late_parcel))
+    end
+
+    follow_redirect!
+
+    assert_select "p", "Ticket was successfully destroyed."
+  end
+
   private
     def log_ticket
       form = { subject: "Refund for order #1234", body: "I was charged twice for my coffee grinder." }
