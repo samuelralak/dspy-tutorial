@@ -86,6 +86,9 @@ jobs:
         with:
           bundler-cache: true
 
+      - name: Install DSPy
+        run: bundle exec ruby-on-dspy setup
+
       - name: Run tests
         env:
           RAILS_ENV: test

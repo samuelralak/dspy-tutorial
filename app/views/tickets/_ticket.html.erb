@@ -2,6 +2,9 @@
   <div>
     <strong>Subject:</strong>
     <%= ticket.subject %>
+    <% if ticket.urgent? %>
+      <mark>Urgent</mark>
+    <% end %>
   </div>
 
   <div>
@@ -9,4 +12,8 @@
     <%= ticket.body %>
   </div>
 
+  <div>
+    <strong>Category:</strong>
+    <%= ticket.category %>
+  </div>
 </div>
