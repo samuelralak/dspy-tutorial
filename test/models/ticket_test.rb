@@ -29,6 +29,14 @@ class TicketTest < ActiveSupport::TestCase
     assert_nil ticket.cost
   end
 
+  test "asking for a reply saves the suggestion with its articles" do
+    suggested_reply = DSPyRb.context(lm: scripted_model("reply_answers.yml")) do
+      tickets(:double_charge).suggest_reply
+    end
+
+    assert_equal [ articles(:double_charge).id ], suggested_reply.reload.article_ids
+  end
+
   private
     def create_ticket
       ticket = DSPyRb.context(lm: scripted_model) do

@@ -1,6 +1,14 @@
 class Ticket < ApplicationRecord
+  has_many :suggested_replies, dependent: :destroy
+
   # After the commit, so slow model calls never hold a database transaction open.
   after_create_commit :process
+
+  def suggest_reply
+    result = ReplyWriter.new.call(subject:, body:)
+
+    suggested_replies.create!(reply: result.reply, article_ids: result.article_ids)
+  end
 
   private
     def process
