@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_30_160244) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_30_174135) do
   create_table "tickets", force: :cascade do |t|
     t.string "subject"
     t.text "body"
@@ -21,5 +21,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_30_160244) do
     t.json "order_numbers"
     t.json "products"
     t.text "reasoning"
+    t.integer "model_calls"
+    t.integer "tokens"
+    t.decimal "cost", precision: 10, scale: 6
   end
 end
