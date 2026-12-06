@@ -10,12 +10,27 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_30_211735) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_01_093059) do
   create_table "articles", force: :cascade do |t|
     t.string "title"
     t.text "body"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "ledger_entries", force: :cascade do |t|
+    t.integer "ticket_id", null: false
+    t.integer "suggested_reply_id"
+    t.string "work", null: false
+    t.integer "billed_calls"
+    t.integer "cached_calls"
+    t.integer "tokens"
+    t.bigint "cost_nanos"
+    t.string "currency", default: "USD", null: false
+    t.datetime "created_at", null: false
+    t.index ["suggested_reply_id"], name: "index_ledger_entries_on_suggested_reply_id", unique: true
+    t.index ["ticket_id"], name: "index_ledger_entries_on_one_triage_per_ticket", unique: true, where: "work = 'triage and details'"
+    t.index ["ticket_id"], name: "index_ledger_entries_on_ticket_id"
   end
 
   create_table "suggested_replies", force: :cascade do |t|
@@ -37,9 +52,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_30_211735) do
     t.json "order_numbers"
     t.json "products"
     t.text "reasoning"
-    t.integer "model_calls"
-    t.integer "tokens"
-    t.decimal "cost", precision: 10, scale: 6
   end
 
   add_foreign_key "suggested_replies", "tickets"

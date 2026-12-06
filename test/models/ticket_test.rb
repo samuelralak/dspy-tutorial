@@ -21,12 +21,12 @@ class TicketTest < ActiveSupport::TestCase
     assert_match "needs a reply today", ticket.reasoning
   end
 
-  test "a new ticket records its model calls, tokens and cost" do
-    ticket = create_ticket
+  test "a new ticket's triage and details are written to its ledger" do
+    entry = create_ticket.ledger_entries.sole
 
-    assert_equal 2, ticket.model_calls
-    assert_equal 0, ticket.tokens
-    assert_nil ticket.cost
+    assert_equal LedgerEntry::TRIAGE_AND_DETAILS, entry.work
+    assert_equal 2, entry.billed_calls
+    assert_nil entry.cost_nanos
   end
 
   test "asking for a reply saves the suggestion with its articles" do
@@ -48,6 +48,27 @@ class TicketTest < ActiveSupport::TestCase
     assert_not_nil first[:rollout_id]
     assert_not_nil second[:rollout_id]
     assert_not_equal first[:rollout_id], second[:rollout_id]
+  end
+
+  test "a suggested reply is written to the ledger beside the reply" do
+    suggested_reply = DSPyRb.context(lm: scripted_model("reply_answers.yml")) do
+      tickets(:double_charge).suggest_reply
+    end
+
+    entry = LedgerEntry.find_by!(suggested_reply:)
+
+    assert_equal LedgerEntry::SUGGESTED_REPLY, entry.work
+    assert_equal 2, entry.billed_calls
+  end
+
+  test "a ticket's total cost is unknown while any of its work has no price" do
+    ticket = tickets(:late_parcel)
+
+    DSPyRb.context(lm: scripted_model("reply_answers.yml")) do
+      ticket.suggest_reply
+    end
+
+    assert_nil ticket.ledger_total(:cost_nanos)
   end
 
   private
