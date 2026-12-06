@@ -37,21 +37,4 @@
       <%= ticket.products.to_sentence %>
     </div>
   <% end %>
-
-  <% if ticket.model_calls.present? %>
-    <div>
-      <strong>Model calls:</strong>
-      <%= ticket.model_calls %>
-    </div>
-
-    <div>
-      <strong>Tokens:</strong>
-      <%= ticket.tokens %>
-    </div>
-
-    <div>
-      <strong>Cost:</strong>
-      <%= ticket.cost ? number_to_currency(ticket.cost, precision: 6) : "unknown" %>
-    </div>
-  <% end %>
 </div>
