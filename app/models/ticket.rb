@@ -4,29 +4,14 @@ class Ticket < ApplicationRecord
 
   private
     def process
-      self
-        .then { |ticket| triage(ticket) }
-        .then { |ticket| details(ticket) }
-        .then(&:save!)
-    end
+      result = TicketDesk.new.call(subject:, body:)
 
-    def triage(ticket)
-      result = DSPyRb::ChainOfThought[TriageTicket, reasoning: :written].call(subject: ticket.subject, body: ticket.body)
-
-      ticket.tap do |t|
-        t.assign_attributes(
-          reasoning: result.reasoning,
-          category: result.category,
-          urgent: result.urgent
-        )
-      end
-    end
-
-    def details(ticket)
-      result = DSPyRb::Predict[ExtractDetails].call(subject: ticket.subject, body: ticket.body)
-
-      ticket.tap do |t|
-        t.assign_attributes(order_numbers: result.order_numbers, products: result.products)
-      end
+      update!(
+        reasoning: result.reasoning,
+        category: result.category,
+        urgent: result.urgent,
+        order_numbers: result.order_numbers,
+        products: result.products
+      )
     end
 end

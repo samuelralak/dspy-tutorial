@@ -16,5 +16,8 @@ module ActiveSupport
     fixtures :all
 
     # Add more helper methods to be used by all tests here...
+    def scripted_model
+      DSPyRb::DummyLM[YAML.load_file(file_fixture("ticket_answers.yml"))]
+    end
   end
 end
