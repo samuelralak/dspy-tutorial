@@ -15,6 +15,12 @@ class TicketTest < ActiveSupport::TestCase
     assert_equal [ "coffee grinder" ], ticket.products
   end
 
+  test "a new ticket arrives with the reasoning behind its urgency" do
+    ticket = create_ticket
+
+    assert_match "needs a reply today", ticket.reasoning
+  end
+
   private
     def create_ticket
       lm = DSPyRb::DummyLM[YAML.load_file(file_fixture("ticket_answers.yml"))]

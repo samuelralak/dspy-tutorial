@@ -17,6 +17,13 @@
     <%= ticket.category %>
   </div>
 
+  <% if ticket.reasoning.present? %>
+    <div>
+      <strong>Why:</strong>
+      <%= ticket.reasoning %>
+    </div>
+  <% end %>
+
   <% if ticket.order_numbers.present? %>
     <div>
       <strong>Order numbers:</strong>
