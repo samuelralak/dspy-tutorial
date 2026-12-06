@@ -8,6 +8,13 @@ class TicketTest < ActiveSupport::TestCase
     assert ticket.urgent?
   end
 
+  test "a new ticket arrives with the order numbers and products it mentions" do
+    ticket = create_ticket
+
+    assert_equal [ "1234" ], ticket.order_numbers
+    assert_equal [ "coffee grinder" ], ticket.products
+  end
+
   private
     def create_ticket
       lm = DSPyRb::DummyLM[YAML.load_file(file_fixture("ticket_answers.yml"))]
