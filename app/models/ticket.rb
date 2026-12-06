@@ -11,10 +11,14 @@ class Ticket < ApplicationRecord
     end
 
     def triage(ticket)
-      result = DSPyRb::Predict[TriageTicket].call(subject: ticket.subject, body: ticket.body)
+      result = DSPyRb::ChainOfThought[TriageTicket, reasoning: :written].call(subject: ticket.subject, body: ticket.body)
 
       ticket.tap do |t|
-        t.assign_attributes(category: result.category, urgent: result.urgent)
+        t.assign_attributes(
+          reasoning: result.reasoning,
+          category: result.category,
+          urgent: result.urgent
+        )
       end
     end
 
