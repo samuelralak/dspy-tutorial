@@ -2,6 +2,11 @@ ENV["RAILS_ENV"] ||= "test"
 require_relative "../config/environment"
 require "rails/test_help"
 
+# No real model in tests: each model call runs on a DSPyRb::DummyLM given by DSPyRb.context.
+DSPyRb.configure do |config|
+  config.lm = nil
+end
+
 module ActiveSupport
   class TestCase
     # Run tests in parallel with specified workers
